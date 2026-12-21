@@ -1,0 +1,20 @@
+{
+  "best_params": {
+    "model__class_weight": null,
+    "model__criterion": "entropy",
+    "model__max_depth": null,
+    "model__max_features": 0.5,
+    "model__min_samples_leaf": 1,
+    "model__min_samples_split": 2,
+    "model__n_estimators": 300,
+    "preprocess__bus_parser__drop_original": false,
+    "preprocess__columns__cat__ohe__min_frequency": 5,
+    "preprocess__physics__add_ratios": true,
+    "preprocess__physics__add_throughput": true
+  },
+  "cv_n_splits": 4,
+  "cv_seed": 37,
+  "cv_val_f1_macro_mean": 0.7733,
+  "cv_val_f1_macro_std": 0.0319,
+  "cv_val_log_loss_mean": 0.5096
+}
