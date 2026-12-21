@@ -1,7 +1,7 @@
 
-# GPU Manufacturer Classification — End-to-End Scikit-Learn ML Pipeline
+# Silicon Identifier - GPU Manufacturer Classification — End-to-End Scikit-Learn ML Pipeline
 
-An end-to-end, leakage-proof multi-class classification pipeline built with **scikit-learn** that predicts a graphics card's **manufacturer** across **8 vendors** (`NVIDIA`, `AMD`, `ATI`, `Intel`, `Matrox`, `3dfx`, `XGI`, `Sony`) purely from raw hardware engineering specifications—generalizing to **100% unseen silicon chips**.
+An end-to-end, leakage-proof multi-class classification pipeline built with **scikit-learn** that predicts a graphics card's **manufacturer** across **8 vendors** (`NVIDIA`, `AMD`, `ATI`, `Intel`, `Matrox`, `3dfx`, `XGI`, `Sony`) purely from raw hardware specifications.
 
 ---
 
