@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("/fonts/AlteHaasGroteskRegular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Alte Haas Grotesk";
+  src: url("/fonts/AlteHaasGroteskBold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --psx-forest: #04321E;
+  --psx-forest-deep: #021B10;
+  --psx-forest-mid: #064027;
+  --psx-grid: #135E3D;
+  --psx-lime: #CFF367;
+  --psx-lime-dim: #89AA38;
+  --psx-fuchsia: #D72F92;
+  --psx-fuchsia-dim: #7A1852;
+
+  --font-display: "lores-21", "lores-21-serif", "LoRes 21 OT", "Silkscreen", monospace;
+  --font-swiss: "Alte Haas Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Custom PSX 24x24 Pixel-Art Cursors (Low-Poly Faceted Arrow & Fuchsia Target Reticle) */
+  --cursor-psx-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23021B10' d='M1 1h3v2h2v2h2v2h2v2h2v2h3v3h-5v2h2v4h-3v-4H7v2H5v2H2V1z'/%3E%3Cpath fill='%23CFF367' d='M2 2h2v2h2v2h2v2h2v2h2v2h2v1H9v3h2v3h-1v-3H7v-1H5v2H3V2z'/%3E%3Cpath fill='%2389AA38' d='M3 5h1v10H3V5zm2 2h1v7H5V7zm3 8h2v2H8v-2z'/%3E%3C/svg%3E") 2 2, auto;
+
+  --cursor-psx-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' shape-rendering='crispEdges'%3E%3Crect x='10' y='1' width='4' height='6' fill='%23021B10'/%3E%3Crect x='10' y='17' width='4' height='6' fill='%23021B10'/%3E%3Crect x='1' y='10' width='6' height='4' fill='%23021B10'/%3E%3Crect x='17' y='10' width='6' height='4' fill='%23021B10'/%3E%3Crect x='11' y='2' width='2' height='4' fill='%23D72F92'/%3E%3Crect x='11' y='18' width='2' height='4' fill='%23D72F92'/%3E%3Crect x='2' y='11' width='4' height='2' fill='%23D72F92'/%3E%3Crect x='18' y='11' width='4' height='2' fill='%23D72F92'/%3E%3Crect x='10' y='10' width='4' height='4' fill='%23021B10'/%3E%3Crect x='11' y='11' width='2' height='2' fill='%23CFF367'/%3E%3Crect x='5' y='5' width='3' height='2' fill='%23CFF367'/%3E%3Crect x='5' y='5' width='2' height='3' fill='%23CFF367'/%3E%3Crect x='16' y='5' width='3' height='2' fill='%23CFF367'/%3E%3Crect x='17' y='5' width='2' height='3' fill='%23CFF367'/%3E%3Crect x='5' y='17' width='3' height='2' fill='%23CFF367'/%3E%3Crect x='5' y='16' width='2' height='3' fill='%23CFF367'/%3E%3Crect x='16' y='17' width='3' height='2' fill='%23CFF367'/%3E%3Crect x='17' y='16' width='2' height='3' fill='%23CFF367'/%3E%3C/svg%3E") 12 12, pointer;
+
+  --cursor-psx-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='0 0 16 24' shape-rendering='crispEdges'%3E%3Cpath fill='%23021B10' d='M3 2h10v4H9v12h4v4H3v-4h4V6H3z'/%3E%3Cpath fill='%23CFF367' d='M4 3h8v2H8v14h4v2H4v-2h4V5H4z'/%3E%3C/svg%3E") 8 12, text;
+}
+
+/* Global Zero-Pill Neo-Swiss Enforcement */
+*,
+*::before,
+*::after {
+  border-radius: 0px !important;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--psx-forest);
+  color: var(--psx-lime);
+  font-family: var(--font-swiss);
+  cursor: var(--cursor-psx-default);
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  /* Moody PSX compressed lighting vignette */
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(207, 243, 103, 0.05) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(215, 47, 146, 0.07) 0%, transparent 50%),
+    linear-gradient(180deg, #04321E 0%, #032617 100%);
+}
+
+button,
+a,
+select,
+summary,
+[role="button"],
+.psx-clickable {
+  cursor: var(--cursor-psx-pointer);
+}
+
+input[type="text"],
+input[type="search"],
+textarea {
+  cursor: var(--cursor-psx-text);
+}
+
+/* Typography Roles */
+.font-display {
+  font-family: var(--font-display);
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.02em;
+}
+
+.font-swiss {
+  font-family: var(--font-swiss);
+}
+
+/* Mandatory Slashed Zeros in Code, Specs, Inputs & Odometers */
+.font-code,
+code,
+pre,
+input,
+.slashed-zero {
+  font-family: var(--font-code);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "zero" 1, "tnum" 1;
+}
+
+/* Ordered 4x4 PSX Dither & Scanline Surface Utilities */
+.psx-dither-panel {
+  background-color: var(--psx-forest-deep);
+  background-image:
+    linear-gradient(rgba(207, 243, 103, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(207, 243, 103, 0.025) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.psx-bayer-strip {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='4' height='4' fill='%23021B10'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23D72F92' fill-opacity='0.38'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23CFF367' fill-opacity='0.32'/%3E%3C/svg%3E");
+  image-rendering: pixelated;
+}
+
+.psx-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(2, 27, 16, 0) 0px,
+    rgba(2, 27, 16, 0) 2px,
+    rgba(2, 27, 16, 0.34) 3px,
+    rgba(2, 27, 16, 0.34) 4px
+  );
+}
+
+/* Retro Reactive Buttons (Tactile Hard Pixel Shadow Detent) */
+.psx-btn {
+  position: relative;
+  border: 1px solid var(--psx-lime);
+  background-color: var(--psx-forest-deep);
+  color: var(--psx-lime);
+  box-shadow: 3px 3px 0px var(--psx-lime-dim);
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2), background-color 80ms linear, color 80ms linear;
+  user-select: none;
+}
+
+.psx-btn:hover:not(:disabled) {
+  background-color: #084B2E;
+  border-color: var(--psx-lime);
+  box-shadow: 4px 4px 0px var(--psx-fuchsia);
+}
+
+.psx-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px transparent;
+}
+
+.psx-btn-active {
+  background-color: var(--psx-lime) !important;
+  color: var(--psx-forest-deep) !important;
+  border-color: var(--psx-lime) !important;
+  box-shadow: 3px 3px 0px var(--psx-fuchsia) !important;
+  font-weight: 700;
+}
+
+/* Custom Thin PSX Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--psx-forest-deep);
+  border-left: 1px solid var(--psx-grid);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--psx-grid);
+  border: 1px solid var(--psx-lime);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--psx-fuchsia);
+}
+
+@keyframes psxBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+.psx-blink {
+  animation: psxBlink 0.9s steps(1) infinite;
+}
