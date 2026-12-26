@@ -1,3 +1,4 @@
+from collections.abc import Mapping
 from pathlib import Path
 import joblib
 import numpy as np
@@ -20,19 +21,41 @@ feature_cols=[
 ]
 
 
-def predict_gpu_manufacturer(gpu_specs, model_path=Path("models/best_rf_pipeline.joblib"), top_k=3):
-    """Predicts GPU manufacturer and top-k class probabilities from raw GPU specs."""
-    if isinstance(gpu_specs, dict):
+DEFAULT_MODEL = Path(__file__).resolve().parent / "models" / "best_rf_pipeline.joblib"
+
+
+def prepare_gpu_batch(gpu_specs):
+    """Check required keys before pandas fills omitted fields with NaN."""
+    if isinstance(gpu_specs, Mapping):
         gpu_specs = [gpu_specs]
 
-    df = pd.DataFrame(gpu_specs)
-    model = joblib.load(model_path)
+    if isinstance(gpu_specs, pd.DataFrame):
+        df = gpu_specs
+        if not df.columns.is_unique:
+            raise ValueError("GPU input contains duplicate column names.")
+    else:
+        rows = list(gpu_specs)
+        for index, row in enumerate(rows, start=1):
+            if not isinstance(row, Mapping):
+                raise ValueError(f"GPU row {index} must be a dictionary.")
+            missing = sorted(set(feature_cols) - row.keys())
+            if missing:
+                raise ValueError(f"GPU row {index} missing required features: {missing}")
+        df = pd.DataFrame(rows)
 
+    if df.empty:
+        raise ValueError("Provide at least one GPU record.")
     missing = sorted(set(feature_cols) - set(df.columns))
     if missing:
         raise ValueError(f"Missing required feature columns: {missing}")
+    return df
 
+
+def predict_gpu_manufacturer(gpu_specs, model_path=DEFAULT_MODEL, top_k=3):
+    """Predict manufacturers from a dictionary, batch of dictionaries or DataFrame."""
+    df = prepare_gpu_batch(gpu_specs)
     X = df[feature_cols].copy()
+    model = joblib.load(model_path)
 
     preds = model.predict(X)
     probas = model.predict_proba(X)
